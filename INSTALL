@@ -1,0 +1,42 @@
+GPU Image Rotation (CUDA + NPP) - Installation Guide
+
+1) Operating system
+- Recommended: Ubuntu 22.04 (native or WSL2)
+
+2) Install NVIDIA driver and CUDA Toolkit
+- Verify GPU is visible:
+	nvidia-smi
+- Verify toolkit:
+	nvcc --version
+
+3) Install required build tools
+	sudo apt update
+	sudo apt install -y build-essential
+
+4) Ensure CUDA NPP libraries are present
+- Confirm these files exist (paths may vary by CUDA version):
+	/usr/local/cuda/lib64/libnppc.so
+	/usr/local/cuda/lib64/libnppig.so
+
+5) Install CUDA Samples (for helper headers)
+- Required headers used by this project:
+	helper_cuda.h
+	helper_string.h
+
+- Typical location after installing samples:
+	/usr/local/cuda/samples/common/inc
+
+6) Build
+	make
+
+7) Run
+	./bin/imageRotationNPP --input=data/Lena.png --output=data/Lena_rotate.pgm
+
+8) Clean
+	make clean
+
+Notes:
+- If your CUDA path is not /usr/local/cuda, pass it to make:
+	make CUDA_PATH=/custom/cuda/path
+- If CUDA Samples are in a different location, pass:
+	make CUDA_SAMPLES_COMMON_INC=/path/to/common/inc
